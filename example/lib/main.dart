@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_device_identifier/flutter_device_identifier.dart';
+import 'package:imei_getter/imei_getter.dart';
 import 'dart:io' show Platform;
 
 void main() {
@@ -32,7 +32,7 @@ class _MyAppState extends State<MyApp> {
     });
 
     try {
-      final hasPermission = await FlutterDeviceIdentifier.hasPermission();
+      final hasPermission = await ImeiGetter.hasPermission();
       setState(() {
         _hasPermission = hasPermission;
         _isLoading = false;
@@ -52,7 +52,7 @@ class _MyAppState extends State<MyApp> {
     });
 
     try {
-      await FlutterDeviceIdentifier.requestPermission();
+      await ImeiGetter.requestPermission();
       // Re-check permission after request
       await _checkPermission();
     } catch (e) {
@@ -71,7 +71,7 @@ class _MyAppState extends State<MyApp> {
     });
 
     try {
-      final identifier = await FlutterDeviceIdentifier.getDeviceIdentifier();
+      final identifier = await ImeiGetter.getDeviceIdentifier();
       setState(() {
         _deviceIdentifier = identifier;
         _isLoading = false;
@@ -105,7 +105,7 @@ class _MyAppState extends State<MyApp> {
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
-      title: 'Flutter Device Identifier Example',
+      title: 'IMEI Getter Example',
       theme: ThemeData(
         colorScheme: ColorScheme.fromSeed(seedColor: Colors.deepPurple),
         useMaterial3: true,
@@ -113,7 +113,7 @@ class _MyAppState extends State<MyApp> {
       home: Scaffold(
         appBar: AppBar(
           backgroundColor: Theme.of(context).colorScheme.inversePrimary,
-          title: const Text('Device Identifier Example'),
+          title: const Text('IMEI Getter Example'),
         ),
         body: SingleChildScrollView(
           padding: const EdgeInsets.all(16.0),

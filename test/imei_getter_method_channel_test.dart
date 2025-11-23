@@ -1,16 +1,16 @@
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:flutter_device_identifier/flutter_device_identifier_method_channel.dart';
+import 'package:imei_getter/imei_getter_method_channel.dart';
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
 
-  group('MethodChannelFlutterDeviceIdentifier', () {
-    late MethodChannelFlutterDeviceIdentifier platform;
-    const MethodChannel channel = MethodChannel('flutter_device_identifier');
+  group('MethodChannelImeiGetter', () {
+    late MethodChannelImeiGetter platform;
+    const MethodChannel channel = MethodChannel('imei_getter');
 
     setUp(() {
-      platform = MethodChannelFlutterDeviceIdentifier();
+      platform = MethodChannelImeiGetter();
       TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
           .setMockMethodCallHandler(channel, (MethodCall methodCall) async {
         switch (methodCall.method) {

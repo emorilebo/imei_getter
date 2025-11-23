@@ -10,7 +10,7 @@ environment:
 dependencies:
   flutter:
     sdk: flutter
-  flutter_device_identifier:
+  imei_getter:
     path: ../
 
 dev_dependencies:

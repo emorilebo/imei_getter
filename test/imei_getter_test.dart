@@ -1,12 +1,12 @@
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:flutter_device_identifier/flutter_device_identifier.dart';
+import 'package:imei_getter/imei_getter.dart';
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
 
-  group('FlutterDeviceIdentifier', () {
-    const MethodChannel channel = MethodChannel('flutter_device_identifier');
+  group('ImeiGetter', () {
+    const MethodChannel channel = MethodChannel('imei_getter');
 
     setUp(() {
       TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
@@ -27,7 +27,7 @@ void main() {
         return null;
       });
 
-      final identifier = await FlutterDeviceIdentifier.getDeviceIdentifier();
+      final identifier = await ImeiGetter.getDeviceIdentifier();
       expect(identifier, equals('test-device-id-12345'));
     });
 
@@ -43,7 +43,7 @@ void main() {
         return null;
       });
 
-      final identifier = await FlutterDeviceIdentifier.getDeviceIdentifier();
+      final identifier = await ImeiGetter.getDeviceIdentifier();
       expect(identifier, isNull);
     });
 
@@ -56,7 +56,7 @@ void main() {
         return null;
       });
 
-      final identifier = await FlutterDeviceIdentifier.getDeviceIdentifier();
+      final identifier = await ImeiGetter.getDeviceIdentifier();
       expect(identifier, isNull);
     });
 
@@ -69,7 +69,7 @@ void main() {
         return null;
       });
 
-      final hasPermission = await FlutterDeviceIdentifier.hasPermission();
+      final hasPermission = await ImeiGetter.hasPermission();
       expect(hasPermission, isTrue);
     });
 
@@ -82,7 +82,7 @@ void main() {
         return null;
       });
 
-      final hasPermission = await FlutterDeviceIdentifier.hasPermission();
+      final hasPermission = await ImeiGetter.hasPermission();
       expect(hasPermission, isFalse);
     });
 
@@ -95,7 +95,7 @@ void main() {
         return null;
       });
 
-      final hasPermission = await FlutterDeviceIdentifier.hasPermission();
+      final hasPermission = await ImeiGetter.hasPermission();
       expect(hasPermission, isTrue);
     });
 
@@ -111,7 +111,7 @@ void main() {
         return null;
       });
 
-      final hasPermission = await FlutterDeviceIdentifier.hasPermission();
+      final hasPermission = await ImeiGetter.hasPermission();
       expect(hasPermission, isFalse);
     });
 
@@ -125,7 +125,7 @@ void main() {
       });
 
       await expectLater(
-        FlutterDeviceIdentifier.requestPermission(),
+        ImeiGetter.requestPermission(),
         completes,
       );
     });
@@ -143,7 +143,7 @@ void main() {
       });
 
       await expectLater(
-        FlutterDeviceIdentifier.requestPermission(),
+        ImeiGetter.requestPermission(),
         throwsA(isA<PlatformException>()),
       );
     });
@@ -158,7 +158,7 @@ void main() {
       });
 
       await expectLater(
-        FlutterDeviceIdentifier.requestPermission(),
+        ImeiGetter.requestPermission(),
         throwsA(isA<Exception>()),
       );
     });

@@ -1,16 +1,15 @@
-library flutter_device_identifier;
+library imei_getter;
 
-
-import 'flutter_device_identifier_platform_interface.dart';
+import 'imei_getter_platform_interface.dart';
 
 /// A Flutter plugin to get device identifiers (IMEI on older Android,
 /// ANDROID_ID on newer Android, identifierForVendor on iOS) with proper
 /// permission handling.
-class FlutterDeviceIdentifier {
-  FlutterDeviceIdentifier._();
+class ImeiGetter {
+  ImeiGetter._();
 
   /// The platform interface instance.
-  static FlutterDeviceIdentifierPlatform get platform => FlutterDeviceIdentifierPlatform.instance;
+  static ImeiGetterPlatform get platform => ImeiGetterPlatform.instance;
 
   /// Gets the device identifier.
   ///

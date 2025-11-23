@@ -1,13 +1,13 @@
 import Flutter
 import UIKit
 
-public class FlutterDeviceIdentifierPlugin: NSObject, FlutterPlugin {
+public class ImeiGetterPlugin: NSObject, FlutterPlugin {
     public static func register(with registrar: FlutterPluginRegistrar) {
         let channel = FlutterMethodChannel(
-            name: "flutter_device_identifier",
+            name: "imei_getter",
             binaryMessenger: registrar.messenger()
         )
-        let instance = FlutterDeviceIdentifierPlugin()
+        let instance = ImeiGetterPlugin()
         registrar.addMethodCallDelegate(instance, channel: channel)
     }
 

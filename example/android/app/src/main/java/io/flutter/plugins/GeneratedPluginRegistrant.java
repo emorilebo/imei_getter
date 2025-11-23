@@ -16,9 +16,9 @@ public final class GeneratedPluginRegistrant {
   private static final String TAG = "GeneratedPluginRegistrant";
   public static void registerWith(@NonNull FlutterEngine flutterEngine) {
     try {
-      flutterEngine.getPlugins().add(new com.example.flutter_device_identifier.FlutterDeviceIdentifierPlugin());
+      flutterEngine.getPlugins().add(new com.example.imei_getter.ImeiGetterPlugin());
     } catch (Exception e) {
-      Log.e(TAG, "Error registering plugin flutter_device_identifier, com.example.flutter_device_identifier.FlutterDeviceIdentifierPlugin", e);
+      Log.e(TAG, "Error registering plugin imei_getter, com.example.imei_getter.ImeiGetterPlugin", e);
     }
   }
 }

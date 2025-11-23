@@ -1,6 +1,6 @@
-# flutter_device_identifier
+# imei_getter
 
-[![pub package](https://img.shields.io/pub/v/flutter_device_identifier.svg)](https://pub.dev/packages/flutter_device_identifier)
+[![pub package](https://img.shields.io/pub/v/imei_getter.svg)](https://pub.dev/packages/imei_getter)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 
 A Flutter plugin to get device identifiers with proper permission handling and graceful fallbacks for modern Android and iOS restrictions.
@@ -19,7 +19,7 @@ Add this to your package's `pubspec.yaml` file:
 
 ```yaml
 dependencies:
-  flutter_device_identifier: ^0.1.0
+  imei_getter: ^0.2.0
 ```
 
 Then run:
@@ -52,35 +52,35 @@ No additional setup required. The plugin uses `identifierForVendor` which is ava
 ### Basic Example
 
 ```dart
-import 'package:flutter_device_identifier/flutter_device_identifier.dart';
+import 'package:imei_getter/imei_getter.dart';
 
 // Get device identifier
-final identifier = await FlutterDeviceIdentifier.getDeviceIdentifier();
+final identifier = await ImeiGetter.getDeviceIdentifier();
 print('Device ID: $identifier');
 ```
 
 ### With Permission Handling (Android)
 
 ```dart
-import 'package:flutter_device_identifier/flutter_device_identifier.dart';
+import 'package:imei_getter/imei_getter.dart';
 
 Future<String?> getDeviceId() async {
   // Check if permission is granted (Android only)
-  final hasPermission = await FlutterDeviceIdentifier.hasPermission();
+  final hasPermission = await ImeiGetter.hasPermission();
   
   if (!hasPermission) {
     // Request permission
-    await FlutterDeviceIdentifier.requestPermission();
+    await ImeiGetter.requestPermission();
     
     // Check again after request
-    final granted = await FlutterDeviceIdentifier.hasPermission();
+    final granted = await ImeiGetter.hasPermission();
     if (!granted) {
       print('Permission denied. Using fallback identifier.');
     }
   }
   
   // Get identifier (will use fallback on Android 10+ or if permission denied)
-  return await FlutterDeviceIdentifier.getDeviceIdentifier();
+  return await ImeiGetter.getDeviceIdentifier();
 }
 ```
 

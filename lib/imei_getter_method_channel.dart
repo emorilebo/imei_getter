@@ -1,13 +1,13 @@
 import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 
-import 'flutter_device_identifier_platform_interface.dart';
+import 'imei_getter_platform_interface.dart';
 
-/// An implementation of [FlutterDeviceIdentifierPlatform] that uses method channels.
-class MethodChannelFlutterDeviceIdentifier extends FlutterDeviceIdentifierPlatform {
+/// An implementation of [ImeiGetterPlatform] that uses method channels.
+class MethodChannelImeiGetter extends ImeiGetterPlatform {
   /// The method channel used to interact with the native platform.
   @visibleForTesting
-  final methodChannel = const MethodChannel('flutter_device_identifier');
+  final methodChannel = const MethodChannel('imei_getter');
 
   @override
   Future<String?> getDeviceIdentifier() async {
@@ -15,10 +15,10 @@ class MethodChannelFlutterDeviceIdentifier extends FlutterDeviceIdentifierPlatfo
       final String? identifier = await methodChannel.invokeMethod<String>('getDeviceIdentifier');
       return identifier;
     } on PlatformException catch (e) {
-      debugPrint('MethodChannelFlutterDeviceIdentifier: Error getting device identifier: ${e.message}');
+      debugPrint('MethodChannelImeiGetter: Error getting device identifier: ${e.message}');
       return null;
     } catch (e) {
-      debugPrint('MethodChannelFlutterDeviceIdentifier: Unexpected error getting device identifier: $e');
+      debugPrint('MethodChannelImeiGetter: Unexpected error getting device identifier: $e');
       return null;
     }
   }
@@ -29,10 +29,10 @@ class MethodChannelFlutterDeviceIdentifier extends FlutterDeviceIdentifierPlatfo
       final bool? hasPermission = await methodChannel.invokeMethod<bool>('hasPermission');
       return hasPermission ?? true; // Default to true for iOS/Android 10+
     } on PlatformException catch (e) {
-      debugPrint('MethodChannelFlutterDeviceIdentifier: Error checking permission: ${e.message}');
+      debugPrint('MethodChannelImeiGetter: Error checking permission: ${e.message}');
       return false;
     } catch (e) {
-      debugPrint('MethodChannelFlutterDeviceIdentifier: Unexpected error checking permission: $e');
+      debugPrint('MethodChannelImeiGetter: Unexpected error checking permission: $e');
       return false;
     }
   }
@@ -42,10 +42,10 @@ class MethodChannelFlutterDeviceIdentifier extends FlutterDeviceIdentifierPlatfo
     try {
       await methodChannel.invokeMethod('requestPermission');
     } on PlatformException catch (e) {
-      debugPrint('MethodChannelFlutterDeviceIdentifier: Error requesting permission: ${e.message}');
+      debugPrint('MethodChannelImeiGetter: Error requesting permission: ${e.message}');
       rethrow;
     } catch (e) {
-      debugPrint('MethodChannelFlutterDeviceIdentifier: Unexpected error requesting permission: $e');
+      debugPrint('MethodChannelImeiGetter: Unexpected error requesting permission: $e');
       rethrow;
     }
   }

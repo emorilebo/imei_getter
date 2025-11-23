@@ -1,4 +1,4 @@
-package com.example.flutter_device_identifier
+package com.example.imei_getter
 
 import android.Manifest
 import android.annotation.SuppressLint
@@ -17,15 +17,15 @@ import io.flutter.plugin.common.MethodChannel.MethodCallHandler
 import io.flutter.plugin.common.MethodChannel.Result
 import io.flutter.plugin.common.PluginRegistry
 
-/** FlutterDeviceIdentifierPlugin */
-class FlutterDeviceIdentifierPlugin : FlutterPlugin, MethodCallHandler, ActivityAware {
+/** ImeiGetterPlugin */
+class ImeiGetterPlugin : FlutterPlugin, MethodCallHandler, ActivityAware {
     private lateinit var channel: MethodChannel
     private var context: Context? = null
     private var activity: android.app.Activity? = null
     private var permissionResultHandler: PluginRegistry.RequestPermissionsResultListener? = null
 
     override fun onAttachedToEngine(flutterPluginBinding: FlutterPlugin.FlutterPluginBinding) {
-        channel = MethodChannel(flutterPluginBinding.binaryMessenger, "flutter_device_identifier")
+        channel = MethodChannel(flutterPluginBinding.binaryMessenger, "imei_getter")
         channel.setMethodCallHandler(this)
         context = flutterPluginBinding.applicationContext
     }

@@ -1,24 +1,24 @@
 import 'package:plugin_platform_interface/plugin_platform_interface.dart';
 
-import 'flutter_device_identifier_method_channel.dart';
+import 'imei_getter_method_channel.dart';
 
-abstract class FlutterDeviceIdentifierPlatform extends PlatformInterface {
-  /// Constructs a FlutterDeviceIdentifierPlatform.
-  FlutterDeviceIdentifierPlatform() : super(token: _token);
+abstract class ImeiGetterPlatform extends PlatformInterface {
+  /// Constructs a ImeiGetterPlatform.
+  ImeiGetterPlatform() : super(token: _token);
 
   static final Object _token = Object();
 
-  static FlutterDeviceIdentifierPlatform _instance = MethodChannelFlutterDeviceIdentifier();
+  static ImeiGetterPlatform _instance = MethodChannelImeiGetter();
 
-  /// The default instance of [FlutterDeviceIdentifierPlatform] to use.
+  /// The default instance of [ImeiGetterPlatform] to use.
   ///
-  /// Defaults to [MethodChannelFlutterDeviceIdentifier].
-  static FlutterDeviceIdentifierPlatform get instance => _instance;
+  /// Defaults to [MethodChannelImeiGetter].
+  static ImeiGetterPlatform get instance => _instance;
 
   /// Platform-specific implementations should set this with their own
-  /// platform-specific class that extends [FlutterDeviceIdentifierPlatform] when
+  /// platform-specific class that extends [ImeiGetterPlatform] when
   /// they register themselves.
-  static set instance(FlutterDeviceIdentifierPlatform instance) {
+  static set instance(ImeiGetterPlatform instance) {
     PlatformInterface.verifyToken(instance, _token);
     _instance = instance;
   }
