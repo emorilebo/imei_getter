@@ -1,5 +1,5 @@
-library imei_getter;
-
+export 'imei_getter_types.dart';
+import 'imei_getter_types.dart';
 import 'imei_getter_platform_interface.dart';
 
 /// A Flutter plugin to get device identifiers (IMEI on older Android,
@@ -19,8 +19,17 @@ class ImeiGetter {
   /// - **iOS**: identifierForVendor.uuidString
   ///
   /// Returns `null` if identifier cannot be retrieved.
-  static Future<String?> getDeviceIdentifier() {
-    return platform.getDeviceIdentifier();
+  static Future<String?> getDeviceIdentifier() async {
+    final info = await platform.getDeviceIdentifierWithInfo();
+    return info?.id;
+  }
+
+  /// Gets the device identifier with additional type information.
+  ///
+  /// Returns a [DeviceIdentifier] object containing the ID and its type
+  /// (IMEI, ANDROID_ID, or IDFV), or `null` if retrieval fails.
+  static Future<DeviceIdentifier?> getDeviceIdentifierWithInfo() {
+    return platform.getDeviceIdentifierWithInfo();
   }
 
   /// Checks if READ_PHONE_STATE permission is granted (Android only).

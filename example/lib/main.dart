@@ -63,17 +63,21 @@ class _MyAppState extends State<MyApp> {
     }
   }
 
+  DeviceIdentifierType? _identifierType;
+
   Future<void> _getDeviceIdentifier() async {
     setState(() {
       _isLoading = true;
       _errorMessage = null;
       _deviceIdentifier = null;
+      _identifierType = null;
     });
 
     try {
-      final identifier = await ImeiGetter.getDeviceIdentifier();
+      final data = await ImeiGetter.getDeviceIdentifierWithInfo();
       setState(() {
-        _deviceIdentifier = identifier;
+        _deviceIdentifier = data?.id;
+        _identifierType = data?.type;
         _isLoading = false;
       });
     } catch (e) {
@@ -86,18 +90,9 @@ class _MyAppState extends State<MyApp> {
 
   String _getPlatformInfo() {
     if (Platform.isAndroid) {
-      return 'Android';
+      return 'Android (API ${Platform.version})'; // Simplified
     } else if (Platform.isIOS) {
       return 'iOS';
-    }
-    return 'Unknown';
-  }
-
-  String _getIdentifierType() {
-    if (Platform.isAndroid) {
-      return 'IMEI (API < 29) or ANDROID_ID (API 29+)';
-    } else if (Platform.isIOS) {
-      return 'identifierForVendor';
     }
     return 'Unknown';
   }
@@ -132,7 +127,6 @@ class _MyAppState extends State<MyApp> {
                       ),
                       const SizedBox(height: 8),
                       Text('Platform: ${_getPlatformInfo()}'),
-                      Text('Identifier Type: ${_getIdentifierType()}'),
                     ],
                   ),
                 ),
@@ -208,18 +202,24 @@ class _MyAppState extends State<MyApp> {
                       if (_isLoading)
                         const Center(child: CircularProgressIndicator())
                       else if (_deviceIdentifier != null)
-                        SelectableText(
-                          _deviceIdentifier!,
-                          style: const TextStyle(
-                            fontFamily: 'monospace',
-                            fontSize: 14,
+                        const SizedBox(height: 16),
+                        if (_deviceIdentifier != null) ...[
+                          const Text('Identifier:', style: TextStyle(fontWeight: FontWeight.bold)),
+                          SelectableText(
+                            _deviceIdentifier!,
+                            style: const TextStyle(
+                              fontFamily: 'monospace',
+                              fontSize: 14,
+                            ),
                           ),
-                        )
-                      else
-                        const Text(
-                          'No identifier retrieved yet',
-                          style: TextStyle(color: Colors.grey),
-                        ),
+                          const SizedBox(height: 8),
+                          const Text('Type:', style: TextStyle(fontWeight: FontWeight.bold)),
+                          Text(_identifierType.toString().split('.').last.toUpperCase()),
+                        ] else
+                          const Text(
+                            'No identifier retrieved yet',
+                            style: TextStyle(color: Colors.grey),
+                          ),
                       const SizedBox(height: 16),
                       ElevatedButton.icon(
                         onPressed: _isLoading ? null : _getDeviceIdentifier,

@@ -30,7 +30,11 @@ public class ImeiGetterPlugin: NSObject, FlutterPlugin {
         // iOS does not provide IMEI access to apps
         // Use identifierForVendor as a stable identifier
         if let identifier = UIDevice.current.identifierForVendor?.uuidString {
-            result(identifier)
+             let response: [String: String] = [
+                "id": identifier,
+                "type": "IDFV"
+            ]
+            result(response)
         } else {
             result(FlutterError(
                 code: "ERROR",

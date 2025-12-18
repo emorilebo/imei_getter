@@ -18,11 +18,25 @@ void main() {
           .setMockMethodCallHandler(channel, null);
     });
 
-    test('getDeviceIdentifier returns identifier on success', () async {
+    test('getDeviceIdentifierWithInfo returns device info on success', () async {
       TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
           .setMockMethodCallHandler(channel, (MethodCall methodCall) async {
         if (methodCall.method == 'getDeviceIdentifier') {
-          return 'test-device-id-12345';
+          return {'id': 'test-device-id-12345', 'type': 'IMEI'};
+        }
+        return null;
+      });
+
+      final info = await ImeiGetter.getDeviceIdentifierWithInfo();
+      expect(info?.id, equals('test-device-id-12345'));
+      expect(info?.type, equals(DeviceIdentifierType.imei));
+    });
+
+    test('getDeviceIdentifier returns identifier on success (backward compatibility)', () async {
+      TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
+          .setMockMethodCallHandler(channel, (MethodCall methodCall) async {
+        if (methodCall.method == 'getDeviceIdentifier') {
+          return {'id': 'test-device-id-12345', 'type': 'ANDROID_ID'};
         }
         return null;
       });
@@ -31,7 +45,7 @@ void main() {
       expect(identifier, equals('test-device-id-12345'));
     });
 
-    test('getDeviceIdentifier returns null on PlatformException', () async {
+    test('getDeviceIdentifierWithInfo returns null on PlatformException', () async {
       TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
           .setMockMethodCallHandler(channel, (MethodCall methodCall) async {
         if (methodCall.method == 'getDeviceIdentifier') {
@@ -43,11 +57,11 @@ void main() {
         return null;
       });
 
-      final identifier = await ImeiGetter.getDeviceIdentifier();
-      expect(identifier, isNull);
+      final info = await ImeiGetter.getDeviceIdentifierWithInfo();
+      expect(info, isNull);
     });
 
-    test('getDeviceIdentifier returns null on generic exception', () async {
+    test('getDeviceIdentifierWithInfo returns null on generic exception', () async {
       TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
           .setMockMethodCallHandler(channel, (MethodCall methodCall) async {
         if (methodCall.method == 'getDeviceIdentifier') {
@@ -56,8 +70,8 @@ void main() {
         return null;
       });
 
-      final identifier = await ImeiGetter.getDeviceIdentifier();
-      expect(identifier, isNull);
+      final info = await ImeiGetter.getDeviceIdentifierWithInfo();
+      expect(info, isNull);
     });
 
     test('hasPermission returns true when permission is granted', () async {

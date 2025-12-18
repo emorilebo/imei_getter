@@ -1,5 +1,6 @@
 import 'package:plugin_platform_interface/plugin_platform_interface.dart';
 
+import 'imei_getter_types.dart';
 import 'imei_getter_method_channel.dart';
 
 abstract class ImeiGetterPlatform extends PlatformInterface {
@@ -23,9 +24,15 @@ abstract class ImeiGetterPlatform extends PlatformInterface {
     _instance = instance;
   }
 
-  /// Gets the device identifier.
-  Future<String?> getDeviceIdentifier() {
-    throw UnimplementedError('getDeviceIdentifier() has not been implemented.');
+  /// Gets the device identifier with detailed info.
+  Future<DeviceIdentifier?> getDeviceIdentifierWithInfo() {
+    throw UnimplementedError('getDeviceIdentifierWithInfo() has not been implemented.');
+  }
+
+  /// Gets the device identifier (deprecated in favor of getDeviceIdentifierWithInfo).
+  Future<String?> getDeviceIdentifier() async {
+     final info = await getDeviceIdentifierWithInfo();
+     return info?.id;
   }
 
   /// Checks if permission is granted.

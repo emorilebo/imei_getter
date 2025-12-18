@@ -90,36 +90,40 @@ class ImeiGetterPlugin : FlutterPlugin, MethodCallHandler, ActivityAware {
     }
 
     @SuppressLint("HardwareIds")
-    private fun getDeviceIdentifier(): String? {
+    private fun getDeviceIdentifier(): Map<String, String>? {
         val ctx = context ?: return null
 
         // Android 10 (API 29) and above: IMEI is restricted, use ANDROID_ID
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
-            return Settings.Secure.getString(ctx.contentResolver, Settings.Secure.ANDROID_ID)
+            val androidId = Settings.Secure.getString(ctx.contentResolver, Settings.Secure.ANDROID_ID)
+            return mapOf("id" to androidId, "type" to "ANDROID_ID")
         }
 
         // Android 9 and below: Try to get IMEI if permission is granted
         if (hasPermission()) {
-            try {
-                val telephonyManager = ctx.getSystemService(Context.TELEPHONY_SERVICE) as android.telephony.TelephonyManager
-                val imei = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
-                    telephonyManager.imei
-                } else {
-                    @Suppress("DEPRECATION")
-                    telephonyManager.deviceId
+            if (ctx.packageManager.hasSystemFeature(PackageManager.FEATURE_TELEPHONY)) {
+                try {
+                    val telephonyManager = ctx.getSystemService(Context.TELEPHONY_SERVICE) as android.telephony.TelephonyManager
+                    val imei = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+                        telephonyManager.imei
+                    } else {
+                        @Suppress("DEPRECATION")
+                        telephonyManager.deviceId
+                    }
+                    if (!imei.isNullOrBlank()) {
+                        return mapOf("id" to imei, "type" to "IMEI")
+                    }
+                } catch (e: SecurityException) {
+                    // Permission not granted, fall through to ANDROID_ID
+                } catch (e: Exception) {
+                    // Other error, fall through to ANDROID_ID
                 }
-                if (!imei.isNullOrBlank()) {
-                    return imei
-                }
-            } catch (e: SecurityException) {
-                // Permission not granted, fall through to ANDROID_ID
-            } catch (e: Exception) {
-                // Other error, fall through to ANDROID_ID
             }
         }
 
         // Fallback to ANDROID_ID
-        return Settings.Secure.getString(ctx.contentResolver, Settings.Secure.ANDROID_ID)
+        val androidId = Settings.Secure.getString(ctx.contentResolver, Settings.Secure.ANDROID_ID)
+        return mapOf("id" to androidId, "type" to "ANDROID_ID")
     }
 
     private fun hasPermission(): Boolean {

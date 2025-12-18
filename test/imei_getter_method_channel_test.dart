@@ -1,6 +1,7 @@
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:imei_getter/imei_getter_method_channel.dart';
+import 'package:imei_getter/imei_getter_types.dart';
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
@@ -15,7 +16,7 @@ void main() {
           .setMockMethodCallHandler(channel, (MethodCall methodCall) async {
         switch (methodCall.method) {
           case 'getDeviceIdentifier':
-            return 'test-device-id';
+            return {'id': 'test-device-id', 'type': 'IMEI'};
           case 'hasPermission':
             return true;
           case 'requestPermission':
@@ -31,8 +32,14 @@ void main() {
           .setMockMethodCallHandler(channel, null);
     });
 
-    test('getDeviceIdentifier', () async {
+    test('getDeviceIdentifier returns ID from map', () async {
       expect(await platform.getDeviceIdentifier(), 'test-device-id');
+    });
+
+    test('getDeviceIdentifierWithInfo returns correct object', () async {
+      final info = await platform.getDeviceIdentifierWithInfo();
+      expect(info?.id, 'test-device-id');
+      expect(info?.type, DeviceIdentifierType.imei);
     });
 
     test('hasPermission', () async {
